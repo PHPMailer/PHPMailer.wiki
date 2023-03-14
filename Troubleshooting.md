@@ -392,7 +392,14 @@ This means that your PHP installation is not configured to call the `mail()` fun
 If you also see the message `More than one "from" person`, it's likely that your php.ini's `sendmail_path` property already contains a `-f` parameter, and so your code is trying to add a second envelope sender, which is not allowed.
 
 # Addressing
+
+## Addresses must be valid
 It's important that you use valid email addresses. Every place that PHPMailer accepts an email address property, it expects an RFC821-format address, **not** an RFC822 one, for example `user@example.com`, **not** `Joe User <user@example.com>`. All the functions that accept an email address, like `addAddress` will return a boolean `true` if the address was accepted. Domain names containing non-ascii chars like `café.com` will use IDN 'punycode' format, which can't be evaluated properly until you ask PHPMailer to `send()`, so errors relating to them will appear later than for regular addresses.
+
+## Don't forge from addresses
+Most email providers do not let you forge/spoof the from address. If you find that calling `setFrom` doesn't do anything, it's probably because you're trying to send from an address that you don't own. On gmail you must send from either the address you log in with (i.e. what you put in the `Username` property), or [predefined aliases in your gmail account](https://support.google.com/mail/answer/22370?hl=en) – but that still doesn't allow you to send from other people's addresses.
+
+On contact forms, use your own address for both `From` and `To`, and use the submitter's address in a reply-to address, which is what [the contact form example](https://github.com/PHPMailer/PHPMailer/blob/master/examples/contactform.phps) does.
 
 # Messages end up in the spam folder
 There is [a separate document about deliverability and spam filtering](https://github.com/PHPMailer/PHPMailer/wiki/Improving-delivery-rates,-avoiding-spam-filters).
