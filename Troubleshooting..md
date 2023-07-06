@@ -1,3 +1,9 @@
+I'm having this error "Message could not be sent. Mailer Error: SMTP connect() failed. https://github.com/PHPMailer/PHPMailer/wiki/Troubleshooting"
+. Below is the code.
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
