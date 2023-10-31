@@ -2,9 +2,9 @@ If you are having problems connecting or sending emails through your SMTP server
 Use the debug functionality of the class to see what's going on in your connections. To do that, set the debug level in your script. For example:
 
 ```php
-$mail->SMTPDebug = SMTP::DEBUG_SERVER;
+$mail->SMTPDebug = \PHPMailer\PHPMailer\SMTP::DEBUG_SERVER;
 $mail->SMTPDebug = 2; //Alternative to above constant
-$mail->isSMTP();  // tell the class to use SMTP
+$mail->isSMTP(); // tell the class to use SMTP
 $mail->SMTPAuth   = true;                // enable SMTP authentication
 $mail->Port       = 25;                  // set the SMTP port
 $mail->Host       = "mail.yourhost.com"; // SMTP server
@@ -36,7 +36,7 @@ The form that the debug output takes is determined by the `Debugoutput` property
 
 By default PHPMailer will use `echo` if run from a `cli` or `cli-server` SAPI, `html` otherwise. Alternatively, you can implement your own system by providing a `callable` expecting two parameters: a message string and the debug level:
 
-    $mail->Debugoutput = function($str, $level) {echo "debug level $level; message: $str";};
+    $mail->Debugoutput = function($str, $level) { echo 'debug level ' . $level . '; message: ' . $str; };
 
 You can of course make this as complex as you like - for example you could capture all the output and store it in a database.
 
