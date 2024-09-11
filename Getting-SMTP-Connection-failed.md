@@ -1,5 +1,6 @@
 Hello,
 
+```php
 require 'MailerVendor/autoload.php';
 
 if($this->EmailType=='S')
@@ -32,7 +33,7 @@ if($this->EmailType=='S')
 	unset($mailer);
 	//----------------------------------------------------  
 }
-
+```
 I am using this code for send an email. But I am getting below error please give me solution on this.
 
 Mailer Error: SMTP connect() failed.
