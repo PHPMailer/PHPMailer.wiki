@@ -4,7 +4,7 @@ Fortunately WordPress provides [a hook called `phpmailer_init`](https://develope
 
 To make this work, we ask WordPress (using [`add_action()`](https://developer.wordpress.org/reference/functions/add_action/) to call a function we have defined when the `phpmailer_init` event happens. As the docs for this hook say, the function is passed an instance of PHPMailer, so we define the function to expect that.
 
-The second parameter to `add_action` is a [`callable`](https://www.php.net/callable), which means there are multiple ways of providing a reference to code that will be run by this hook. The most straightforward is an anonymous function (which pollute your namespace with unnecessary functions that will never be called from anywhere else), but you can also provide a simple function name, class and method names in an array, and any of the other ways that PHP allows for callables. Note that the PHPMailer instance is passed by reference, so you don't need to `return` anything from this function.
+The second parameter to `add_action` is a [`callable`](https://www.php.net/callable), which means there are multiple ways of providing a reference to code that will be run by this hook. The most straightforward is an anonymous function (which don't pollute your namespace with unnecessary functions that will never be called from anywhere else), but you can also provide a simple function name, class and method names in an array, and any of the other ways that PHP allows for callables. Note that the PHPMailer instance is passed by reference, so you don't need to `return` anything from this function.
 
 ```php
 add_action('phpmailer_init', function ($mailer){
