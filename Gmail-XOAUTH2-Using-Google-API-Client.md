@@ -37,7 +37,7 @@ You will need to [register your OAuth client ID](https://console.cloud.google.co
 **Step 4**: create a new class called `GoogleOauthClient` which implements `OAuthTokenProvider` and uses the Google API client as a token provider. This class provides the bridge between PHPMailer's OAuth interface and the google client library:
 
 ```php
-use PHPMailer\PHPMAiler\OAuthTokenProvider;
+use PHPMailer\PHPMailer\OAuthTokenProvider;
 
 class GoogleOauthClient implements OAuthTokenProvider
 {
