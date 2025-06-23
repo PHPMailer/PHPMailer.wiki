@@ -28,13 +28,15 @@ You will need to [register your OAuth client ID](https://console.cloud.google.co
 
 **Step 2**: choose "Web application" as the application type, and fill in the reset of the form:
 
+**Important:** When configuring a Google client application, set the Authorised redirect URI to http://localhost/getcode and ensure this is in the credential JSON file. The location does not exist, but that doesn't matter; we just want to retrieve the code from a GET variable when you're redirected to this URL. This dummy URL just provides a blank page where you can find the code in the URL.
+
 <img src="https://user-images.githubusercontent.com/13329586/156445855-df670c9b-603b-496d-bdaf-19d0986be001.png" alt="Step 2 for registering Google OAuth client" width=50% />
 
 **Step 3**: after the app has been created, download its details in JSON and rename the file to `gmail-xoauth2-credentials.json`. Create another empty file named `gmail-xoauth-token.json` which will hold the access and refresh tokens after user authorization:
 
 <img src="https://user-images.githubusercontent.com/13329586/156445761-6ffdd03f-31d1-49ae-98f5-fb3ff2652303.png" alt="Step 3 for registering Google OAuth client" width=50% />
 
-**Step 4**: create a new class called `GoogleOauthClient` which implements `OAuthTokenProvider` and uses the Google API client as a token provider. This class provides the bridge between PHPMailer's OAuth interface and the google client library:
+**Step 4**: Create a new class called `GoogleOauthClient` which implements `OAuthTokenProvider` and uses the Google API client as a token provider. This class provides the bridge between PHPMailer's OAuth interface and the Google client library:
 
 ```php
 use PHPMailer\PHPMailer\OAuthTokenProvider;
@@ -58,11 +60,14 @@ class GoogleOauthClient implements OAuthTokenProvider
         // Set the token path
         $this->tokenPath = $tokenPath;
 
-        // Load previously stored auth token
+        // Load previously stored auth token if one exists, else create one
         if (file_exists($this->tokenPath)) {
             $accessToken = json_decode(file_get_contents($this->tokenPath), true);
             $this->client->setAccessToken($accessToken);
-        }
+        }else{            
+            // Trigger the creation of a token
+            $this->refreshOAuthToken();
+        } 
     }
 
     public function refreshOAuthToken()
@@ -112,15 +117,22 @@ class GoogleOauthClient implements OAuthTokenProvider
     }
 }
 ```
+**Important:** The code in the GoogleOauthClient class file to generate a token must be run via PHP command line. Thus, when first creating a new GoogleOauthClient instance (like in the next demo code example), when the token won't exist, it's important to do so from the command line. When a token doesn't exist, the GoogleOauthClient class constructor will run code to create the token (calling refreshOAuthToken()). That code will provide a URL to open in your browser and request that you provide it with a code. Go to the URL in a web browser and then, when you've authorised the OAuth2 via Google, take the code found in the URL it sends you back to (a code GET variable appended to http://localhost/getcode) and enter it into the command line window and press enter. If all goes well, the token will be placed in the file specified. 
+
+It is important to note that all this (the generation of the code and the visiting of the URL in a web browser) must occur on the same machine. This may not be possible on a web server if there is no graphical user interface (GUI) to run a web browser. In this situation, I recommend creating a local version of the PHPMailer with Google XOAuth code and running it there to get a token, then copying the token over to your server.
 
 ## In action
 Now that we have an implementation of `OAuthTokenProvider` for the Google API we can put this together with PHPMailer to send an email. We'll use an amended version of `examples/gmail_xoauth.phps` to demonstrate:
+
+
 
 ```php
 <?php
 
 //Import PHPMailer classes into the global namespace
 use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\SMTP;
+use App\Controllers\GoogleOauthClient;
 
 //SMTP needs accurate times, and the PHP time zone MUST be set
 //This should be done in your php.ini, but this is how to do it if you don't have access to that
@@ -128,7 +140,11 @@ date_default_timezone_set('Etc/UTC');
 
 //Load dependencies from composer
 //If this causes an error, run 'composer install'
-require '../vendor/autoload.php';
+require '../vendor/autoload.php'; 
+// You may need to adjust this require reference depending on where this code is being run from. 
+// The use of ../ assumes this code file is in a subfolder from the project's root folder, 
+// e.g., 'public', so you need to go one level up to find the vendor folder; if this isn't the 
+// case, adjust accordingly.
 
 //Create a new PHPMailer instance
 $mail = new PHPMailer();
@@ -142,7 +158,7 @@ $mail->SMTPAuth = true;
 $mail->AuthType = 'XOAUTH2';
 
 //Create and pass GoogleOauthClient to PHPMailer
-$oauthTokenProvider = new \GoogleOauthClient(
+$oauthTokenProvider = new GoogleOauthClient(
     'someone@gmail.com',
     'path/to/gmail-xoauth2-credentials.json',
     'path/to/gmail-xoauth-token.json'
