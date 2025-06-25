@@ -105,7 +105,6 @@ class GoogleOauthClient implements OAuthTokenProvider
     {
         $this->refreshOAuthToken();
 
-        $oauthUserEmail = env('GOOGLE_CLIENT_EMAIL');
         $oauthToken = $this->client->getAccessToken();
         return base64_encode(
             'user=' .
