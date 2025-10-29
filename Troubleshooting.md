@@ -192,6 +192,24 @@ If they have done this, you can re-enable authentication for an individual user 
 
 or [for the entire tenant using Powershell](https://docs.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/authenticated-client-smtp-submission) (the user account setting overrides the tenant setting).
 
+### XOAUTH2 specific errors
+
+When using XOAUTH2 as login method, exceptions can be thrown in the associated classes. If this happens, you'll likely get an "SMTP authentication error", which doesn't give you very much information about what actually went wrong.
+
+The actual exception that was thrown is found within the caught exception by using `$exception->getPrevious()` and debugging the returned exception.
+
+```php
+try {
+    $mailer->send();
+} catch (\PHPMailer\PHPMailer\Exception $e) {
+    // $e->getMessage() will show "SMTP authentication error"
+    $prev = $e->getPrevious();
+    if ($prev) {
+        // $prev->getMessage() contains the actual error message to be used by developers
+        print $prev->getMessage();
+    }
+}
+
 ## Using encryption
 You should use encryption at every opportunity, otherwise you're inviting all kinds of unpleasant possibilities for phishing, identity theft, eavesdropping, stolen credentials etc.
 
