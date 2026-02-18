@@ -19,7 +19,7 @@ If your authentication suddenly doesn't work anymore, please check the if the Cl
 
 The following is a step-by-step guide to configuring an OAuth2 app in your Azure Portal. 
 
-Go to https://portal.azure.com and log in using your usual credentials. 
+Go to https://entra.microsoft.com and log in using your usual credentials. 
 
 ![image](https://user-images.githubusercontent.com/189321/194594349-6d72d2e5-1d20-4e55-84f4-c37cf58573a5.png)
 
