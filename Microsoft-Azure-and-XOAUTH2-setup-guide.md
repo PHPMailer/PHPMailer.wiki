@@ -21,10 +21,10 @@ The following is a step-by-step guide to configuring an OAuth2 app in your Azure
 
 Go to https://entra.microsoft.com and log in using your usual credentials. 
 
-![image](https://user-images.githubusercontent.com/189321/194594349-6d72d2e5-1d20-4e55-84f4-c37cf58573a5.png)
+<img width="1919" height="920" alt="image" src="https://github.com/user-attachments/assets/74076ec1-6447-41c6-b8e8-fc4907c881db" />
 
-1. Go to the Azure Active Directory link in the left sidebar.
-2. Click the Add button and ...
+1. Go to the App registrations link in the left sidebar.
+2. Click the New registration and ...
 3. Select App registration.
 
 ![image](https://user-images.githubusercontent.com/189321/194622747-042c72bd-1601-4b25-8a73-66dd4d4ce78c.png)
